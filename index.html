@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스튜디오 봄 (STUDIO BOM) — 사찰 맞춤형 영상 기획·제작 제안서</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard Webfont -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GmarketSans Webfont (Noonnu CDN) -->
+    <style>
+        @font-face {
+            font-family: 'GmarketSans';
+            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'GmarketSans';
+            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hanji: '#FAF8F3',
+                        surface: '#FFFFFF',
+                        borderline: '#E5E0D5',
+                        forest: '#1F3A2E',
+                        'forest-light': '#2A4D3E',
+                        gold: '#B08D57',
+                        'gold-light': '#C7A670',
+                        ink: '#222624',
+                        muted: '#5C625E'
+                    },
+                    fontFamily: {
+                        brand: ['"GmarketSans"', 'sans-serif'],
+                        sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F3;
+            color: #222624;
+            font-family: "Pretendard Variable", Pretendard, sans-serif;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Subtle Hanji Paper Grain Texture */
+        .hanji-bg {
+            background-image: radial-gradient(rgba(31, 58, 46, 0.025) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Active Filter Button */
+        .filter-btn.active {
+            background-color: #1F3A2E;
+            color: #FAF8F3;
+            border-color: #1F3A2E;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF8F3; }
+        ::-webkit-scrollbar-thumb { background: #D2CCC0; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B08D57; }
+    </style>
+</head>
+<body class="hanji-bg selection:bg-forest selection:text-hanji">
+
+    <!-- Sticky Minimalist Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-hanji/92 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Title -->
+            <a href="#top" class="flex flex-col group">
+                <span class="font-brand font-bold text-forest text-xl tracking-wide leading-none group-hover:text-forest-light transition-colors">
+                    스튜디오 봄
+                </span>
+                <span class="text-[10px] tracking-[0.22em] text-gold font-medium mt-1.5">
+                    PLANNING &amp; PERSPECTIVE
+                </span>
+            </a>
+
+            <!-- Desktop Smooth-Scroll Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink/80">
+                <a href="#sec1" class="hover:text-forest transition-colors py-1">제안 배경</a>
+                <a href="#sec2" class="hover:text-forest transition-colors py-1">제작 방향</a>
+                <a href="#sec3" class="hover:text-forest transition-colors py-1">전문업체 필요성</a>
+                <a href="#sec4" class="hover:text-forest transition-colors py-1">선정 기준</a>
+                <a href="#sec5" class="hover:text-forest transition-colors py-1">월간 제작 안</a>
+                <a href="#sec6" class="hover:text-forest transition-colors py-1">포트폴리오</a>
+                <a href="#sec7" class="px-5 py-2.5 bg-forest text-hanji rounded-full hover:bg-forest-light transition-colors text-xs font-semibold tracking-wide">
+                    문의
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="lg:hidden p-2.5 text-forest hover:bg-borderline/40 rounded-lg transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-borderline px-6 py-5 shadow-lg">
+            <nav class="flex flex-col space-y-3.5 text-sm font-medium text-ink">
+                <a href="#sec1" class="mobile-link hover:text-forest py-1">01. 제안 배경</a>
+                <a href="#sec2" class="mobile-link hover:text-forest py-1">02. 제작 방향</a>
+                <a href="#sec3" class="mobile-link hover:text-forest py-1">03. 전문업체 필요성</a>
+                <a href="#sec4" class="mobile-link hover:text-forest py-1">04. 선정 기준</a>
+                <a href="#sec5" class="mobile-link hover:text-forest py-1">05. 월간 제작 안</a>
+                <a href="#sec6" class="mobile-link hover:text-forest py-1">06. 포트폴리오</a>
+                <a href="#sec7" class="mobile-link inline-flex items-center justify-center px-5 py-3 bg-forest text-hanji rounded-full mt-2 font-semibold">
+                    07. 문의 및 연락처
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden py-24 sm:py-32 lg:py-36 px-5 sm:px-8 border-b border-borderline">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-forest/[0.03] blur-3xl pointer-events-none"></div>
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/5 text-gold text-xs font-semibold tracking-[0.15em] mb-8 reveal">
+                    <span>사찰 맞춤형 영상 기획·제작 제안서</span>
+                </p>
+
+                <h1 class="font-brand font-bold text-3xl sm:text-5xl lg:text-[54px] text-forest leading-[1.25] tracking-tight mb-8 reveal" style="transition-delay: 80ms;">
+                    본질을 기획하고,<br class="sm:hidden"> 시선으로 기록합니다.
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-muted leading-[1.85] mb-12 reveal" style="transition-delay: 160ms;">
+                    STUDIO 봄 (PLANNING &amp; PERSPECTIVE)은 공간의 호흡과 사람의 이야기를 깊이 있는 영상으로 담아냅니다. 기획부터 현장 촬영, 롱폼·숏폼 아카이빙까지 성과로 증명하는 콘텐츠를 만듭니다.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal" style="transition-delay: 240ms;">
+                    <a href="#sec6" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-forest text-hanji rounded-full text-sm font-semibold tracking-wide hover:bg-forest-light transition-all shadow-sm hover:shadow-md">
+                        <span>포트폴리오 보기</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#sec7" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-transparent border border-forest/35 text-forest rounded-full text-sm font-semibold tracking-wide hover:border-forest hover:bg-forest/5 transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>상담 및 문의</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: 제안 배경 및 목적 -->
+        <section id="sec1" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-borderline bg-surface/60">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                    <div class="lg:col-span-4 reveal">
+                        <span class="font-brand text-gold font-bold text-sm tracking-widest block mb-3">01</span>
+                        <h2 class="font-brand font-bold text-2xl sm:text-3xl text-forest leading-tight">
+                            제안 배경 및 목적
+                        </h2>
+                        <div class="w-12 h-[2px] bg-gold mt-5"></div>
+                    </div>
+                    <div class="lg:col-span-8 space-y-6 text-base sm:text-lg text-ink/85 leading-[1.9] reveal" style="transition-delay: 100ms;">
+                        <p>
+                            사찰은 수행과 기도의 공간이자, 지역의 역사와 문화를 품은 소중한 정신적 쉼터입니다. 하지만 현대의 신도 및 일반 대중, 특히 젊은 세대와 외국인 방문객에게 사찰의 깊은 뜻과 일상을 친근하고 품격 있게 전달하는 일은 새로운 방식의 소통을 필요로 합니다.
+                        </p>
+                        <p class="border-l-2 border-gold pl-6 py-2 bg-hanji rounded-r-xl text-forest font-medium">
+                            스튜디오 봄(STUDIO BOM)은 불교적 정서와 사찰의 고유한 분위기를 해치지 않으면서도, 보는 이의 마음에 잔잔한 울림을 주는 맞춤형 영상 기획 및 제작 서비스를 제안합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 제작 방향 및 핵심 컨셉 -->
+        <section id="sec2" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-borderline">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-brand text-gold font-bold text-sm tracking-widest block mb-3">02</span>
+                    <h2 class="font-brand font-bold text-2xl sm:text-3xl text-forest mb-3">
+                        제작 방향 및 핵심 컨셉
+                    </h2>
+                    <p class="text-muted text-sm sm:text-base">절제된 구도와 따뜻한 시선으로 사찰의 이야기를 오래도록 남깁니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Card 1 -->
+                    <article class="bg-surface border border-borderline rounded-2xl p-8 hover:border-gold transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-forest/5 text-forest flex items-center justify-center mb-6">
+                            <i data-lucide="feather" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-brand font-bold text-lg text-forest mb-3">비움과 여백의 미학</h3>
+                        <p class="text-muted text-sm leading-relaxed">
+                            화려한 자극 대신 절제된 구도와 따뜻한 색감, 자연의 소리(풍경 소리, 범종, 독경, 바람 소리)를 살린 영상미를 구현합니다.
+                        </p>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="bg-surface border border-borderline rounded-2xl p-8 hover:border-gold transition-all duration-300 reveal" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-xl bg-forest/5 text-forest flex items-center justify-center mb-6">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-brand font-bold text-lg text-forest mb-3">친근한 스토리텔링</h3>
+                        <p class="text-muted text-sm leading-relaxed">
+                            어려운 불교 용어나 사찰의 유래를 누구나 이해하기 쉬운 이야기로 풀어내어, 신도와 방문객이 자연스럽게 공감하도록 돕습니다.
+                        </p>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="bg-surface border border-borderline rounded-2xl p-8 hover:border-gold transition-all duration-300 reveal" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-xl bg-forest/5 text-forest flex items-center justify-center mb-6">
+                            <i data-lucide="share-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-brand font-bold text-lg text-forest mb-3">지속 가능한 활용</h3>
+                        <p class="text-muted text-sm leading-relaxed">
+                            유튜브, 인스타그램 릴스, 사찰 공식 홈페이지, 법회·행사 현장 상영 등 다양한 매체에 맞춰 최적화된 포맷으로 납품합니다.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 사찰에서 왜 영상 홍보 전문업체를 써야 하는가? -->
+        <section id="sec3" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-borderline bg-forest text-hanji">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                    <div>
+                        <span class="font-brand text-gold-light font-bold text-sm tracking-widest block mb-3">03</span>
+                        <h2 class="font-brand font-bold text-2xl sm:text-3xl leading-snug">
+                            사찰에서 왜 영상 홍보 전문업체를 써야 하는가?
+                        </h2>
+                    </div>
+                    <p class="text-hanji/75 text-sm sm:text-base max-w-md">
+                        사찰의 본질은 지키고, 채널 운영의 부담은 덜어드리는 전문 파트너십이 필요합니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Item 1 -->
+                    <div class="bg-forest-light/70 border border-hanji/15 rounded-2xl p-8 reveal">
+                        <div class="w-11 h-11 rounded-full bg-gold/20 text-gold-light flex items-center justify-center mb-6">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-brand font-bold text-lg text-hanji mb-4">법문·행사의 핵심 메시지 구조화</h3>
+                        <p class="text-hanji/85 text-sm leading-[1.8]">
+                            법회·행사·기도·연등 등 불교 콘텐츠의 본질과 품격을 지키면서도, 오늘날 신도와 대중이 공감하고 반응하는 언어와 호흡으로 번역합니다. 단순 촬영본 업로드나 급조된 편집을 넘어 메시지가 끝까지 전달되도록 설계합니다.
+                        </p>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="bg-forest-light/70 border border-hanji/15 rounded-2xl p-8 reveal" style="transition-delay: 80ms;">
+                        <div class="w-11 h-11 rounded-full bg-gold/20 text-gold-light flex items-center justify-center mb-6">
+                            <i data-lucide="sliders" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-brand font-bold text-lg text-hanji mb-4">사찰의 품격과 현대적 감각의 균형</h3>
+                        <p class="text-hanji/85 text-sm leading-[1.8]">
+                            지나치게 가볍거나 딱딱해지기 쉬운 사찰 영상의 균형을 맞춥니다. 가독성과 품격을 고려한 디자인 자막, 호흡에 맞춘 사운드·BGM, 감각적인 AI·3D 연출을 결합해 정제된 분위기를 만듭니다.
+                        </p>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="bg-forest-light/70 border border-hanji/15 rounded-2xl p-8 reveal" style="transition-delay: 160ms;">
+                        <div class="w-11 h-11 rounded-full bg-gold/20 text-gold-light flex items-center justify-center mb-6">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-brand font-bold text-lg text-hanji mb-4">인력 채용 부담 경감</h3>
+                        <p class="text-hanji/85 text-sm leading-[1.8]">
+                            사찰 내부 인력(스님·종무원·신도 봉사자)이 수행과 현장 운영, 신도 소통에 집중할 수 있도록 돕고 업로드 주기를 안정적으로 유지합니다. 미디어 담당직원들의 잦은 이직은 사찰 유튜브 운영에 막대한 부담으로 작용하고 있는 실정입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: 사찰에서 영상 업체를 고를 때 꼭 확인해야 할 기준 -->
+        <section id="sec4" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-borderline bg-surface/60">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-14 reveal">
+                    <span class="font-brand text-gold font-bold text-sm tracking-widest block mb-3">04</span>
+                    <h2 class="font-brand font-bold text-2xl sm:text-3xl text-forest">
+                        사찰에서 영상 업체를 고를 때 꼭 확인해야 할 기준
+                    </h2>
+                </div>
+
+                <div class="divide-y divide-borderline border-t border-b border-borderline">
+                    <div class="py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 reveal">
+                        <span class="font-brand text-3xl sm:text-4xl font-bold text-gold/85 shrink-0 w-16">01</span>
+                        <div class="flex-1">
+                            <h3 class="font-brand font-bold text-lg sm:text-xl text-forest mb-2">불교 의례·정서에 대한 이해도</h3>
+                            <p class="text-muted text-sm sm:text-base">사찰의 공간, 용어, 예법, 정서를 존중하며 다루는지</p>
+                        </div>
+                        <div class="hidden sm:flex w-10 h-10 rounded-full bg-forest/5 items-center justify-center text-forest shrink-0">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 reveal">
+                        <span class="font-brand text-3xl sm:text-4xl font-bold text-gold/85 shrink-0 w-16">02</span>
+                        <div class="flex-1">
+                            <h3 class="font-brand font-bold text-lg sm:text-xl text-forest mb-2">단순 편집을 넘어선 기획력</h3>
+                            <p class="text-muted text-sm sm:text-base">길이를 줄이는 데 그치지 않고 주제와 메시지를 세워 편집하는지</p>
+                        </div>
+                        <div class="hidden sm:flex w-10 h-10 rounded-full bg-forest/5 items-center justify-center text-forest shrink-0">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 reveal">
+                        <span class="font-brand text-3xl sm:text-4xl font-bold text-gold/85 shrink-0 w-16">03</span>
+                        <div class="flex-1">
+                            <h3 class="font-brand font-bold text-lg sm:text-xl text-forest mb-2">지속적인 소통과 피드백 반영</h3>
+                            <p class="text-muted text-sm sm:text-base">현장 상황이나 스님·담당자의 의견을 세심하게 조율해 주는지</p>
+                        </div>
+                        <div class="hidden sm:flex w-10 h-10 rounded-full bg-forest/5 items-center justify-center text-forest shrink-0">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: 월간 제작 안 -->
+        <section id="sec5" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-borderline">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-brand text-gold font-bold text-sm tracking-widest block mb-3">05</span>
+                    <h2 class="font-brand font-bold text-2xl sm:text-3xl text-forest mb-3">
+                        월간 제작 안
+                    </h2>
+                    <p class="text-muted text-sm sm:text-base">사찰의 규모와 채널 운영 목표에 맞춰 선택하실 수 있는 월간 패키지입니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                    <!-- A Type -->
+                    <div class="bg-surface border border-borderline rounded-2xl p-8 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-brand text-2xl font-bold text-forest">A형</span>
+                                <span class="text-xs font-medium text-muted bg-hanji px-3 py-1 rounded-full border border-borderline">집중 운영</span>
+                            </div>
+                            <div class="mb-6 pb-6 border-b border-borderline">
+                                <span class="text-3xl font-bold text-ink tracking-tight">180만 원</span>
+                                <span class="text-sm text-muted"> / 월</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-ink/85 mb-8">
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="film" class="w-4 h-4 text-gold shrink-0"></i>
+                                    <span>롱폼 <strong>3편</strong></span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="smartphone" class="w-4 h-4 text-gold shrink-0"></i>
+                                    <span>쇼츠 <strong>8편</strong></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#sec7" class="w-full py-3 rounded-xl border border-forest/30 text-forest text-sm font-semibold text-center hover:bg-forest hover:text-hanji transition-colors">
+                            A형 문의하기
+                        </a>
+                    </div>
+
+                    <!-- B Type (Balanced / Recommended) -->
+                    <div class="relative bg-forest text-hanji border-2 border-gold rounded-2xl p-8 flex flex-col justify-between shadow-lg md:-translate-y-2 reveal" style="transition-delay: 80ms;">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-surface text-xs font-bold tracking-wider px-4 py-1 rounded-full shadow-sm">
+                            권장 균형형
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-6 mt-2">
+                                <span class="font-brand text-2xl font-bold text-hanji">B형</span>
+                                <span class="text-xs font-medium text-gold-light bg-white/10 px-3 py-1 rounded-full">균형 운영</span>
+                            </div>
+                            <div class="mb-6 pb-6 border-b border-hanji/15">
+                                <span class="text-3xl font-bold text-hanji tracking-tight">120만 원</span>
+                                <span class="text-sm text-hanji/75"> / 월</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-hanji/90 mb-8">
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="film" class="w-4 h-4 text-gold-light shrink-0"></i>
+                                    <span>롱폼 <strong>2편</strong></span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="smartphone" class="w-4 h-4 text-gold-light shrink-0"></i>
+                                    <span>쇼츠 <strong>6편</strong></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#sec7" class="w-full py-3 rounded-xl bg-gold text-surface text-sm font-semibold text-center hover:bg-gold-light transition-colors">
+                            B형 문의하기
+                        </a>
+                    </div>
+
+                    <!-- C Type -->
+                    <div class="bg-surface border border-borderline rounded-2xl p-8 flex flex-col justify-between reveal" style="transition-delay: 160ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-brand text-2xl font-bold text-forest">C형</span>
+                                <span class="text-xs font-medium text-muted bg-hanji px-3 py-1 rounded-full border border-borderline">기본 운영</span>
+                            </div>
+                            <div class="mb-6 pb-6 border-b border-borderline">
+                                <span class="text-3xl font-bold text-ink tracking-tight">60만 원</span>
+                                <span class="text-sm text-muted"> / 월</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-ink/85 mb-8">
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="film" class="w-4 h-4 text-gold shrink-0"></i>
+                                    <span>롱폼 <strong>1편</strong></span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="smartphone" class="w-4 h-4 text-gold shrink-0"></i>
+                                    <span>쇼츠 <strong>3편</strong></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#sec7" class="w-full py-3 rounded-xl border border-forest/30 text-forest text-sm font-semibold text-center hover:bg-forest hover:text-hanji transition-colors">
+                            C형 문의하기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: 포트폴리오 -->
+        <section id="sec6" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-borderline bg-surface/50">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="font-brand text-gold font-bold text-sm tracking-widest block mb-3">06</span>
+                    <h2 class="font-brand font-bold text-2xl sm:text-3xl text-forest mb-3">
+                        포트폴리오
+                    </h2>
+                    <p class="text-muted text-sm sm:text-base">성과로 증명하는 스튜디오 봄의 사찰 영상 제작 사례입니다.</p>
+                </div>
+
+                <!-- Summary KPI Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 bg-surface border border-borderline rounded-2xl p-6 sm:p-8 mb-10 shadow-sm reveal">
+                    <div class="text-center sm:border-r border-borderline pb-4 sm:pb-0 border-b sm:border-b-0">
+                        <p class="text-xs font-semibold text-muted tracking-wider mb-1.5 flex items-center justify-center gap-1.5">
+                            <i data-lucide="video" class="w-3.5 h-3.5 text-gold"></i>
+                            <span>총 제작 편수</span>
+                        </p>
+                        <p class="font-brand text-2xl sm:text-3xl font-bold text-forest">총 6편</p>
+                        <p class="text-xs text-muted mt-1">(롱폼 2편 · Shorts 4편)</p>
+                    </div>
+                    <div class="text-center sm:border-r border-borderline pb-4 sm:pb-0 border-b sm:border-b-0">
+                        <p class="text-xs font-semibold text-muted tracking-wider mb-1.5 flex items-center justify-center gap-1.5">
+                            <i data-lucide="eye" class="w-3.5 h-3.5 text-gold"></i>
+                            <span>누적 조회수</span>
+                        </p>
+                        <p class="font-brand text-2xl sm:text-3xl font-bold text-forest">496,025회</p>
+                        <p class="text-xs text-muted mt-1">6편 합산 기록</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs font-semibold text-muted tracking-wider mb-1.5 flex items-center justify-center gap-1.5">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 text-gold"></i>
+                            <span>누적 좋아요</span>
+                        </p>
+                        <p class="font-brand text-2xl sm:text-3xl font-bold text-forest">4,618개</p>
+                        <p class="text-xs text-muted mt-1">6편 합산 기록</p>
+                    </div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 reveal">
+                    <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full border border-borderline bg-surface text-sm font-medium text-ink transition-all hover:border-forest">
+                        전체 (6)
+                    </button>
+                    <button type="button" data-filter="롱폼" class="filter-btn px-5 py-2.5 rounded-full border border-borderline bg-surface text-sm font-medium text-ink transition-all hover:border-forest">
+                        롱폼 (2)
+                    </button>
+                    <button type="button" data-filter="Shorts" class="filter-btn px-5 py-2.5 rounded-full border border-borderline bg-surface text-sm font-medium text-ink transition-all hover:border-forest">
+                        Shorts (4)
+                    </button>
+                </div>
+
+                <!-- Video Cards Grid -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-16">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Clean Summary Table -->
+                <div class="bg-surface border border-borderline rounded-2xl overflow-hidden shadow-sm reveal">
+                    <div class="px-6 py-4 bg-hanji border-b border-borderline flex items-center justify-between">
+                        <h3 class="font-brand font-bold text-sm sm:text-base text-forest">포트폴리오 성과 요약표</h3>
+                        <span class="text-xs text-muted">총 6편 기준</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse min-w-[680px]">
+                            <thead>
+                                <tr class="bg-forest text-hanji text-xs tracking-wide">
+                                    <th class="py-3.5 px-4 text-center font-semibold w-24">구분</th>
+                                    <th class="py-3.5 px-4 font-semibold">영상 제목 및 링크</th>
+                                    <th class="py-3.5 px-4 text-center font-semibold w-28">게시일</th>
+                                    <th class="py-3.5 px-4 text-center font-semibold w-20">길이</th>
+                                    <th class="py-3.5 px-4 text-right font-semibold w-28">조회수</th>
+                                    <th class="py-3.5 px-4 text-right font-semibold w-24">좋아요</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolio-table-body" class="divide-y divide-borderline text-ink/90">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-hanji font-bold text-forest border-t-2 border-borderline">
+                                    <td class="py-4 px-4 text-center">합계</td>
+                                    <td class="py-4 px-4">총 6편 (롱폼 2편 · Shorts 4편)</td>
+                                    <td class="py-4 px-4 text-center text-muted font-normal">—</td>
+                                    <td class="py-4 px-4 text-center text-muted font-normal">—</td>
+                                    <td class="py-4 px-4 text-right">496,025회</td>
+                                    <td class="py-4 px-4 text-right">4,618</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: 문의 및 연락처 (Business Card Showcase) -->
+        <section id="sec7" class="py-20 sm:py-28 px-5 sm:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="font-brand text-gold font-bold text-sm tracking-widest block mb-3">07</span>
+                    <h2 class="font-brand font-bold text-2xl sm:text-3xl text-forest mb-3">
+                        문의 및 연락처
+                    </h2>
+                    <p class="text-muted text-sm sm:text-base">사찰의 고유한 이야기를 깊이 있게 담아낼 준비가 되어 있습니다.</p>
+                </div>
+
+                <!-- Minimalist Cream Business Card -->
+                <div class="max-w-3xl mx-auto bg-hanji border border-borderline rounded-2xl shadow-lg p-8 sm:p-12 md:p-14 reveal">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-center">
+                        <!-- Left Side: Arched Window Frame & Tree Line-Art Symbol + Brand Title -->
+                        <div class="md:col-span-5 flex flex-col items-center justify-center text-center md:pr-6">
+                            <div class="w-40 sm:w-44 mb-5">
+                                <!--
+                                    [외부 이미지 사용 안내]
+                                    같은 폴더에 봄_심볼.png 파일이 있다면 아래 SVG 대신
+                                    <img src="봄_심볼.png" alt="스튜디오 봄 심볼" class="w-full h-auto object-contain">
+                                    태그를 사용하실 수도 있습니다. 현재는 어디서나 깨지지 않도록 인라인 SVG로 구현되어 있습니다.
+                                -->
+                                <svg viewBox="0 0 200 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="스튜디오 봄 아치형 창틀과 나무 심볼">
+                                    <!-- Outer Double Arched Window Frame -->
+                                    <path d="M22 204 V96 C22 46 56 14 100 14 C144 14 178 46 178 96 V204 Z" stroke="#1F3A2E" stroke-width="2.6" stroke-linejoin="round"/>
+                                    <path d="M30 196 V98 C30 53 60 22 100 22 C140 22 170 53 170 98 V196 Z" stroke="#1F3A2E" stroke-width="1.9" stroke-linejoin="round"/>
+
+                                    <!-- Tree Trunk Base & Branches -->
+                                    <path d="M68 196 C83 195 92 184 92 162 C92 135 76 116 56 105" stroke="#1F3A2E" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M132 196 C117 195 108 184 108 162 C108 135 124 116 144 105" stroke="#1F3A2E" stroke-width="2.5" stroke-linecap="round"/>
+
+                                    <!-- Main Central Branches -->
+                                    <path d="M98 148 C98 122 93 96 100 66" stroke="#1F3A2E" stroke-width="2.3" stroke-linecap="round"/>
+                                    <path d="M96 124 C84 104 72 90 66 72" stroke="#1F3A2E" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M103 122 C116 102 128 88 134 72" stroke="#1F3A2E" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M88 138 C70 132 58 124 48 118" stroke="#1F3A2E" stroke-width="1.9" stroke-linecap="round"/>
+                                    <path d="M112 138 C130 132 142 124 152 118" stroke="#1F3A2E" stroke-width="1.9" stroke-linecap="round"/>
+                                    <path d="M95 96 C88 86 80 78 76 66" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M104 94 C112 84 120 76 124 64" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round"/>
+
+                                    <!-- Forest Green Leaves -->
+                                    <path d="M100 66 C94 56 96 46 100 40 C104 46 106 56 100 66 Z" stroke="#1F3A2E" stroke-width="1.9" stroke-linejoin="round"/>
+                                    <path d="M96 76 C87 72 82 64 81 56 C89 58 95 66 96 76 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M104 74 C113 70 118 62 119 54 C111 56 105 64 104 74 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M110 104 C116 96 116 86 110 80 C104 86 104 96 110 104 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M134 72 C131 62 134 52 140 48 C144 56 142 66 134 72 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M56 105 C50 96 50 86 55 80 C61 86 62 96 56 105 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M144 105 C150 96 150 86 145 80 C139 86 138 96 144 105 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M48 118 C40 116 34 111 32 106 C39 104 46 109 48 118 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M62 128 C54 128 48 132 45 138 C53 140 60 136 62 128 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M74 122 C72 112 76 104 82 100 C85 108 82 116 74 122 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M126 122 C128 112 124 104 118 100 C115 108 118 116 126 122 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M138 128 C146 128 152 132 155 138 C147 140 140 136 138 128 Z" stroke="#1F3A2E" stroke-width="1.8" stroke-linejoin="round"/>
+
+                                    <!-- Muted Antique Gold Accent Leaves -->
+                                    <path d="M66 72 C60 62 61 52 67 47 C72 54 72 64 66 72 Z" stroke="#B08D57" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M74 82 C66 80 60 76 57 70 C64 69 71 73 74 82 Z" stroke="#B08D57" stroke-width="1.9" stroke-linejoin="round"/>
+                                    <path d="M124 84 C132 82 138 78 142 72 C134 71 127 75 124 84 Z" stroke="#B08D57" stroke-width="1.9" stroke-linejoin="round"/>
+                                    <path d="M152 118 C160 116 165 111 167 106 C160 104 154 109 152 118 Z" stroke="#B08D57" stroke-width="1.9" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-brand font-bold text-2xl sm:text-3xl text-forest tracking-wide leading-tight">
+                                스튜디오 봄
+                            </h3>
+                            <p class="text-[11px] sm:text-xs tracking-[0.2em] text-forest/85 font-medium mt-2">
+                                PLANNING &amp; PERSPECTIVE
+                            </p>
+                        </div>
+
+                        <!-- Right Side: Name, Gold Divider, Contact Info -->
+                        <div class="md:col-span-7 md:pl-6 flex flex-col justify-center">
+                            <div class="mb-6">
+                                <p class="text-sm font-medium text-ink/75 mb-1">대표</p>
+                                <p class="font-brand font-bold text-4xl sm:text-5xl text-forest tracking-tight leading-none">
+                                    조성희
+                                </p>
+                                <p class="text-base text-ink/80 font-medium mt-2.5">수냐타</p>
+                            </div>
+
+                            <!-- Thin Antique Gold Divider -->
+                            <div class="w-full h-[1.5px] bg-gold/75 my-6"></div>
+
+                            <!-- Contact Details -->
+                            <div class="space-y-4 text-sm sm:text-base text-ink">
+                                <div class="flex items-start justify-between gap-3">
+                                    <span class="font-medium leading-relaxed">전북특별자치도 전주시 덕진구 용산1길 13</span>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3">
+                                    <a href="tel:010-9030-1722" class="font-medium hover:text-forest transition-colors">
+                                        010-9030-1722
+                                    </a>
+                                    <button type="button" data-copy="010-9030-1722" data-label="전화번호" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-borderline bg-surface text-xs font-medium text-muted hover:text-forest hover:border-forest transition-colors shrink-0">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span>복사</span>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3">
+                                    <a href="mailto:josunghee766@gmail.com" class="font-medium hover:text-forest transition-colors break-all">
+                                        josunghee766@gmail.com
+                                    </a>
+                                    <button type="button" data-copy="josunghee766@gmail.com" data-label="이메일" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-borderline bg-surface text-xs font-medium text-muted hover:text-forest hover:border-forest transition-colors shrink-0">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span>복사</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="bg-forest text-hanji/75 py-10 px-5 sm:px-8 border-t border-hanji/10">
+        <div class="max-w-7xl mx-auto text-center text-xs sm:text-sm tracking-wide">
+            &copy; 2026 스튜디오 봄 (STUDIO BOM) · PLANNING &amp; PERSPECTIVE. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-forest text-hanji px-5 py-3 rounded-full shadow-xl text-xs font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        <i data-lucide="check-circle" class="w-4 h-4 text-gold-light"></i>
+        <span id="toast-message">클립보드에 복사되었습니다.</span>
+    </div>
+
+    <script>
+        // Exact 6 Portfolio Videos Data
+        const portfolioVideos = [
+            {
+                id: 'QsZosy7905U',
+                type: '롱폼',
+                title: '해인사 김장울력, 4일간의 대장정(2026.11.13)',
+                date: '2026-11-18',
+                length: '09:32',
+                views: '62,130회',
+                likes: '294',
+                url: 'https://youtu.be/QsZosy7905U'
+            },
+            {
+                id: 'SQ2ZVo-svGQ',
+                type: 'Shorts',
+                title: '해인사 김장울력_둘째날, 배추 테트리스(2026.11.12) #shorts',
+                date: '2026-11-12',
+                length: '02:35',
+                views: '28,706회',
+                likes: '463',
+                url: 'https://www.youtube.com/shorts/SQ2ZVo-svGQ'
+            },
+            {
+                id: 'Nuo3t6Ll7pU',
+                type: 'Shorts',
+                title: '해인사 김장울력_셋째날, 배추의 변신은 유죄_먹방을 부름(2026.11.13) #shorts',
+                date: '2026-11-14',
+                length: '02:22',
+                views: '36,018회',
+                likes: '535',
+                url: 'https://www.youtube.com/shorts/Nuo3t6Ll7pU'
+            },
+            {
+                id: '7M77Ind9wak',
+                type: 'Shorts',
+                title: '해인사 만불보전 원불 가족법회(2026.11.28)#shorts',
+                date: '2026-11-30',
+                length: '02:58',
+                views: '226,286회',
+                likes: '3,139',
+                url: 'https://www.youtube.com/shorts/7M77Ind9wak'
+            },
+            {
+                id: '_ukxFukwZvY',
+                type: '롱폼',
+                title: '삼각산 도선사_마애관세음보살님을 찾아서',
+                date: '2026-11-01',
+                length: '13:58',
+                views: '11,000회',
+                likes: '96',
+                url: 'https://youtu.be/_ukxFukwZvY'
+            },
+            {
+                id: 'Dei8JQqRiH4',
+                type: 'Shorts',
+                title: '무슨 줄이지??(도선사 초하루 풍경)',
+                date: '2026-09-21',
+                length: '02:03',
+                views: '131,885회',
+                likes: '91',
+                url: 'https://www.youtube.com/shorts/Dei8JQqRiH4'
+            }
+        ];
+
+        const gridEl = document.getElementById('portfolio-grid');
+        const tableBodyEl = document.getElementById('portfolio-table-body');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Render Portfolio Cards
+        function renderPortfolioCards(filter = 'all') {
+            const list = filter === 'all'
+                ? portfolioVideos
+                : portfolioVideos.filter(v => v.type === filter);
+
+            gridEl.innerHTML = list.map(video => {
+                const isShorts = video.type === 'Shorts';
+                const badgeClass = isShorts
+                    ? 'bg-gold text-surface'
+                    : 'bg-forest text-hanji';
+
+                return `
+                    <article class="group bg-surface border border-borderline rounded-2xl overflow-hidden flex flex-col hover:border-gold hover:shadow-md transition-all duration-300">
+                        <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video bg-ink overflow-hidden">
+                            <img
+                                src="https://img.youtube.com/vi/${video.id}/hqdefault.jpg"
+                                onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${video.id}/mqdefault.jpg';"
+                                alt="${video.title}"
+                                loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div class="absolute inset-0 bg-black/15 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                                <div class="w-12 h-12 rounded-full bg-surface/90 text-forest flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-110">
+                                    <i data-lucide="play" class="w-5 h-5 ml-0.5 fill-forest"></i>
+                                </div>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide shadow-sm ${badgeClass}">
+                                ${video.type}
+                            </span>
+                            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/75 text-white text-[11px] font-medium">
+                                ${video.length}
+                            </span>
+                        </a>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs text-muted mb-2">${video.date}</p>
+                                <h3 class="font-semibold text-ink text-sm sm:text-base leading-snug line-clamp-2 mb-4 group-hover:text-forest transition-colors">
+                                    ${video.title}
+                                </h3>
+                            </div>
+
+                            <div class="pt-3.5 border-t border-borderline flex items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center gap-3">
+                                    <span class="inline-flex items-center gap-1 font-semibold text-forest">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                        ${video.views}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 text-muted">
+                                        <i data-lucide="heart" class="w-3.5 h-3.5 text-gold"></i>
+                                        좋아요 ${video.likes}
+                                    </span>
+                                </div>
+                                <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-forest hover:text-gold transition-colors shrink-0">
+                                    <span>유튜브에서 보기</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Render Summary Table Rows
+        function renderPortfolioTable() {
+            tableBodyEl.innerHTML = portfolioVideos.map(video => `
+                <tr class="hover:bg-hanji/70 transition-colors">
+                    <td class="py-3.5 px-4 text-center">
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-semibold ${video.type === 'Shorts' ? 'bg-gold/15 text-gold' : 'bg-forest/10 text-forest'}">
+                            ${video.type}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-forest hover:underline">
+                            ${video.title}
+                        </a>
+                    </td>
+                    <td class="py-3.5 px-4 text-center text-muted">${video.date}</td>
+                    <td class="py-3.5 px-4 text-center text-muted">${video.length}</td>
+                    <td class="py-3.5 px-4 text-right font-semibold text-forest">${video.views}</td>
+                    <td class="py-3.5 px-4 text-right text-muted">${video.likes}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter Button Handlers
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderPortfolioCards(btn.dataset.filter);
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Copy-to-Clipboard (iframe-safe execCommand)
+        const toastEl = document.getElementById('toast');
+        const toastMsgEl = document.getElementById('toast-message');
+        let toastTimer = null;
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const value = btn.dataset.copy;
+                const label = btn.dataset.label;
+                const ta = document.createElement('textarea');
+                ta.value = value;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    toastMsgEl.textContent = `${label}(${value})가 복사되었습니다.`;
+                    toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => {
+                        toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+                    }, 2500);
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                } finally {
+                    document.body.removeChild(ta);
+                }
+            });
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPortfolioCards('all');
+            renderPortfolioTable();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
